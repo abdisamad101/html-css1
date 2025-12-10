@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bistro Elegance</title>
+<style>
+/* ===== Reset & Base ===== */
+* {margin:0; padding:0; box-sizing:border-box;}
+body {font-family: Arial,sans-serif; line-height:1.6; color:#333; background:#f9f9f9;}
+a {text-decoration:none; color:inherit;}
+img {max-width:100%; display:block;}
+
+/* ===== Navigation ===== */
+nav {background:#fff; box-shadow:0 2px 5px rgba(0,0,0,0.1); position:fixed; width:100%; top:0; z-index:1000;}
+.nav-container {display:flex; justify-content:space-between; align-items:center; padding:0.5rem 2rem;}
+.logo {font-weight:bold; font-size:1.2rem; color:#e74c3c;}
+.nav-links {display:flex; list-style:none;}
+.nav-links li {margin-left:2rem;}
+.nav-links a.active, .nav-links a:hover {color:#e74c3c;}
+.menu-toggle {display:none; flex-direction:column; cursor:pointer;}
+.menu-toggle span {height:3px; width:25px; background:#333; margin-bottom:4px; border-radius:2px;}
+
+/* ===== Hero ===== */
+.hero {display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; height:100vh; background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600') no-repeat center/cover; color:#fff; padding:0 1rem;}
+.hero h1 {font-size:3rem; margin-bottom:1rem;}
+.hero p {font-size:1.2rem; margin-bottom:2rem;}
+.cta-btn {padding:0.8rem 2rem; background:#e74c3c; color:#fff; border-radius:25px; transition:0.3s;}
+.cta-btn:hover {background:#c0392b;}
+
+/* ===== Menu ===== */
+.menu-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2rem; padding:2rem;}
+.menu-item {background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1); transition:0.3s;}
+.menu-item:hover {transform:translateY(-5px);}
+.menu-item-content {padding:1rem;}
+.menu-item-content h3 {margin-bottom:0.5rem;}
+.menu-item-content p {color:#555; margin-bottom:0.5rem;}
+.menu-item-content .price {font-weight:bold; margin-bottom:0.5rem;}
+.ingredients-btn {padding:0.5rem 1rem; background:#e74c3c; color:#fff; border:none; border-radius:5px; cursor:pointer;}
+.ingredients-btn:hover {background:#c0392b;}
+
+/* ===== Reservation ===== */
+.reservation {display:flex; flex-wrap:wrap; padding:2rem; gap:2rem;}
+.reservation-left, .reservation-right {flex:1 1 300px;}
+.reservation-form {background:#fff; padding:1.5rem; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+.form-group {margin-bottom:1rem;}
+.form-group label {display:block; margin-bottom:0.5rem; font-weight:bold;}
+.form-group input, .form-group select, .form-group textarea {width:100%; padding:0.5rem; border:1px solid #ccc; border-radius:5px;}
+.submit-btn {padding:0.8rem 1.5rem; background:#e74c3c; color:#fff; border:none; border-radius:25px; cursor:pointer;}
+.submit-btn:hover {background:#c0392b;}
+
+/* ===== Footer ===== */
+footer {background:#333; color:#fff; padding:2rem 1rem; text-align:center;}
+footer a {color:#e74c3c; margin:0 0.3rem;}
+.footer-content {display:flex; flex-wrap:wrap; justify-content:space-around; gap:2rem; margin-bottom:2rem;}
+.footer-section {flex:1 1 200px;}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .nav-links {display:none; flex-direction:column; background:#fff; position:absolute; top:60px; right:0; width:200px; padding:1rem; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+  .nav-links.show {display:flex;}
+  .menu-toggle {display:flex;}
+  .hero h1 {font-size:2rem;}
+  .hero p {font-size:1rem;}
+  .reservation {flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-container">
+    <a href="#home" class="logo">Bistro Elegance</a>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reservation">Reservations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <h1>Welcome to Bistro Elegance</h1>
+  <p>Experience culinary excellence in an atmosphere of refined sophistication.</p>
+  <a href="#reservation" class="cta-btn">Reserve Your Table</a>
+</section>
+
+<!-- Menu -->
+<section id="menu">
+  <h2 style="text-align:center; margin:2rem 0;">Our Signature Menu</h2>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=400" alt="Truffle Risotto">
+      <div class="menu-item-content">
+        <h3>Truffle Risotto</h3>
+        <p>Creamy arborio rice with black truffle, parmesan, and fresh herbs</p>
+        <div class="price">$32</div>
+        <button class="ingredients-btn">View Ingredients</button>
+      </div>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400" alt="Grilled Salmon">
+      <div class="menu-item-content">
+        <h3>Grilled Salmon</h3>
+        <p>Atlantic salmon with lemon butter sauce and seasonal vegetables</p>
+        <div class="price">$28</div>
+        <button class="ingredients-btn">View Ingredients</button>
+      </div>
+    </div>
+    <!-- Add more menu items similarly -->
+  </div>
+</section>
+
+<!-- Reservation -->
+<section id="reservation">
+  <div class="reservation">
+    <div class="reservation-left">
+      <h2>Make a Reservation</h2>
+      <form class="reservation-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" required>
+        </div>
+        <div class="form-group">
+          <label for="date">Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+          <label for="time">Time</label>
+          <select id="time" required>
+            <option value="">Select Time</option>
+            <option value="17:00">5:00 PM</option>
+            <option value="18:00">6:00 PM</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn">Reserve Table</button>
+      </form>
+    </div>
+    <div class="reservation-right">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Restaurant Interior">
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>Contact Us</h3>
+      <p>123 Culinary Street, Gourmet District, GD 12345<br>Phone: (555) 123-4567<br>Email: info@bistroelegance.com</p>
+    </div>
+    <div class="footer-section">
+      <h3>Opening Hours</h3>
+      <p>Mon-Thu: 5-10 PM<br>Fri-Sat: 5-11 PM<br>Sun: 5-9 PM</p>
+    </div>
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <p><a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Twitter</a></p>
+    </div>
+  </div>
+  <p>&copy; 2026 Bistro Elegance. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
